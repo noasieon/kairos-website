@@ -1408,3 +1408,8 @@ section { padding: 104px 0; scroll-margin-top: 40px; }
 .give-sponsor-info { grid-template-columns: repeat(3, 1fr); gap: 0 28px; border-top: 0; }
 .give-sponsor-info .give-sponsor-item { border-top: 1px solid var(--line); border-bottom: 0; }
 @media (max-width: 960px) { .give-sponsor-info { grid-template-columns: 1fr; } .give-sponsor-info .give-sponsor-item { border-bottom: 0; } }
+
+/* 후원 안내: 제목 옆 설명을 화면 가운데(오른쪽 카드 시작선)부터 배치 */
+.give .values-head { grid-template-columns: 1fr 1fr; gap: 20px; }
+.give .values-head p { max-width: 34em; }
+@media (max-width: 960px) { .give .values-head { grid-template-columns: 1fr; gap: 16px; } }
