@@ -1336,3 +1336,37 @@ section { padding: 104px 0; scroll-margin-top: 40px; }
   .bh-feats em { display: none; }
 }
 @media (max-width: 860px) { .bh-card { grid-template-columns: 1fr; border-radius: 24px; } .bible-home { padding: 0 0 64px; } }
+
+/* 소식 좋아요·댓글 */
+.engage { margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--line); }
+.eg-like { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.eg-heart { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); font: 600 16px/1 var(--sans); cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.eg-heart svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
+.eg-heart:hover { border-color: var(--amber); color: var(--amber); }
+.eg-heart.on { background: #fbefe2; border-color: var(--amber); color: #a0652e; }
+.eg-heart.on svg { fill: currentColor; transform: scale(1.08); }
+.eg-heart b { font-weight: 700; color: var(--ink); }
+.eg-hint { font-size: 14px; color: var(--ink-3); }
+.eg-cm { margin-top: 40px; }
+.eg-cm h3 { margin: 0 0 16px; font-size: 20px; }
+.eg-cn { color: var(--amber); }
+.eg-list { list-style: none; margin: 0 0 24px; padding: 0; }
+.eg-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.eg-list li:first-child { border-top: 1px solid var(--line); }
+.eg-who { display: flex; gap: 10px; align-items: baseline; }
+.eg-who b { font-size: 15px; }
+.eg-who time { font-size: 13px; color: var(--ink-3); }
+.eg-list p { margin: 6px 0 0; font-size: 16px; line-height: 1.75; color: var(--ink-2); }
+.eg-empty { color: var(--ink-3); font-size: 15px; }
+.eg-form { display: grid; gap: 10px; }
+.eg-form input, .eg-form textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font: 16px/1.6 var(--sans); color: var(--ink); }
+.eg-form input:focus, .eg-form textarea:focus { outline: none; border-color: var(--amber); }
+.eg-name { max-width: 240px; }
+.eg-form textarea { resize: vertical; min-height: 96px; }
+.eg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.eg-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.eg-row small { font-size: 13px; color: var(--ink-3); flex: 1 1 260px; }
+.eg-send { padding: 11px 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--amber-soft); font: 600 15px/1 var(--sans); cursor: pointer; }
+.eg-send:disabled { opacity: .6; cursor: wait; }
+.eg-msg { margin: 0; min-height: 1.4em; font-size: 14px; color: #a0652e; }
+@media (max-width: 620px) { .eg-name { max-width: none; } .eg-send { width: 100%; } }
