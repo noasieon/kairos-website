@@ -209,9 +209,9 @@ window.KairosContent = (function () {
     return true;
   }
   function give(c) {
-    if (giveAccount('give', c.account_bank, c.account_number, c.account_holder)) set('[data-c="give_once"]', '');
+    giveAccount('give', c.account_bank, c.account_number, c.account_holder);
     giveAccount('sponsor', c.sponsor_bank, c.sponsor_number, c.sponsor_holder);
-    if (c.sponsor_url) set('[data-c="sponsor_join"]', '<a class="btn btn-yt" href="' + esc(c.sponsor_url) + '" target="_blank" rel="noopener">스폰서십 신청하기</a>');
+    if (c.sponsor_url) set('[data-c="sponsor_join"]', '<a class="btn btn-dark" href="' + esc(c.sponsor_url) + '" target="_blank" rel="noopener">스폰서십 신청하기</a>');
     if (c.regular_url) set('[data-c="give_regular"]', '<a class="btn btn-yt" href="' + esc(c.regular_url) + '" target="_blank" rel="noopener">정기 후원 신청하기</a>');
     if (c.note) set('[data-c="give_note"]', esc(c.note));
   }
