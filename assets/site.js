@@ -118,7 +118,7 @@ function initMotion() {
       var pt = path.getPointAtLength(at * len);
       stop.style.left = (pt.x / vb.width * 100) + '%';
       stop.style.top = (pt.y / vb.height * 100) + '%';
-      stop.style.setProperty('--sd', (0.5 + 2.8 * at) + 's');
+      stop.style.setProperty('--sd', (0.5 + 2.8 * (1 - at)) + 's'); // 튀르키예부터 차례로
     });
   });
 
