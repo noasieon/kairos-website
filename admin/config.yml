@@ -132,10 +132,13 @@ collections:
         file: content/give.json
         fields:
           - { name: regular_url, label: 정기 후원 신청 링크, widget: string, required: false, hint: "정기 후원 신청서(구글폼 등) 주소. 비워 두면 카카오톡 상담으로 연결됩니다" }
-          - { name: account_bank, label: 은행, widget: string, required: false, hint: "은행과 계좌번호를 모두 넣어야 계좌 안내가 나타납니다" }
+          - { name: account_bank, label: 정기·일시 후원 은행, widget: string, required: false, hint: "은행과 계좌번호를 모두 넣어야 계좌 안내가 나타납니다" }
           - { name: account_number, label: 계좌번호, widget: string, required: false }
           - { name: account_holder, label: 예금주, widget: string, required: false }
           - { name: note, label: 안내 문구, widget: text, required: false }
+          - { name: sponsor_bank, label: 스폰서십 은행, widget: string, required: false, hint: "카이로스 스폰서십 계좌. 은행과 계좌번호를 모두 넣어야 나타납니다" }
+          - { name: sponsor_number, label: 스폰서십 계좌번호, widget: string, required: false }
+          - { name: sponsor_holder, label: 스폰서십 예금주, widget: string, required: false }
 
       # ---- 메인
       - name: home

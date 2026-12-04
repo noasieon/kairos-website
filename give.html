@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Hahmlet:wght@200;300;500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=21">
+  <link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body>
 
@@ -100,28 +100,74 @@
         <article class="give-way give-way-dark">
           <span class="give-way-tag">정기 후원</span>
           <h3>매달 함께하는 동역</h3>
-          <p>정해진 금액을 매달 후원하며 사역에 꾸준히 함께합니다. 기도 편지로 사역 소식을 나눠 드립니다.</p>
+          <p>정해진 금액을 매달 후원하며 사역에 꾸준히 함께합니다. 정기 후원 신청서를 작성해 주신 뒤, 아래 후원 계좌로 매월 자동이체를 설정해 주세요. 기도편지로 사역 소식을 나눠 드립니다.</p>
           <div class="give-way-act" data-c="give_regular">
-            <a class="btn btn-yt" href="https://open.kakao.com/o/sZ3rtGMf" target="_blank" rel="noopener">정기 후원 상담하기</a>
+            <a class="btn btn-yt" href="https://docs.google.com/forms/d/e/1FAIpQLSe5nNXdY9RGTiX6yOjFB9Pz3kWHEn-JPVJfRw-aLnn3HipuMg/viewform" target="_blank" rel="noopener">정기 후원 신청하기</a>
           </div>
         </article>
         <article class="give-way">
           <span class="give-way-tag">일시 후원</span>
           <h3>마음이 닿을 때 한 번</h3>
-          <p>필요가 있을 때, 마음에 감동이 있을 때 원하는 금액으로 후원합니다.</p>
-          <div class="give-account" data-c="give_account" hidden>
-            <dl>
-              <div><dt>은행</dt><dd data-c="give_bank"></dd></div>
-              <div><dt>계좌</dt><dd><span data-c="give_number"></span><button type="button" class="give-copy" data-c="give_copy">복사</button></dd></div>
-              <div><dt>예금주</dt><dd data-c="give_holder"></dd></div>
-            </dl>
-          </div>
+          <p>필요가 있을 때, 마음에 감동이 있을 때 원하는 금액을 아래 후원 계좌로 보내 주세요.</p>
           <div class="give-way-act" data-c="give_once">
             <a class="btn btn-dark" href="https://open.kakao.com/o/sZ3rtGMf" target="_blank" rel="noopener">후원 방법 안내받기</a>
           </div>
         </article>
       </div>
-      <p class="give-note" data-c="give_note">후원과 기부금 영수증 관련 문의는 카카오톡 상담으로 연락해 주세요.</p>
+      <div class="give-account give-account-wide" data-c="give_account" hidden>
+        <h3>정기 · 일시 후원 계좌</h3>
+        <dl>
+          <div><dt>은행</dt><dd data-c="give_bank"></dd></div>
+          <div><dt>계좌</dt><dd><span data-c="give_number"></span><button type="button" class="give-copy" data-c="give_copy">복사</button></dd></div>
+          <div><dt>예금주</dt><dd data-c="give_holder"></dd></div>
+        </dl>
+      </div>
+      <p class="give-note" data-c="give_note">후원 관련 문의는 카카오톡 상담으로 연락해 주세요. 카이로스는 현재 기부금 영수증을 발급해 드리지 못하는 점 너그러이 양해 부탁드립니다.</p>
+
+      <div class="values-head light give-ways-head give-sponsor-head" id="sponsorship">
+        <div>
+          <span class="eyebrow">Sponsorship</span>
+          <h2>카이로스 스폰서십</h2>
+        </div>
+        <p>왕의 대로에서 사역 중이거나 파송을 준비 중인 선교사들이 재정적 어려움 없이 사역에 집중할 수 있도록, 지속적인 후원 체계를 함께 세워 갑니다.</p>
+      </div>
+      <div class="give-sponsor">
+        <div class="give-sponsor-info">
+          <div class="give-sponsor-item">
+            <span class="give-way-tag">후원 방식</span>
+            <h3>1구좌 매월 5만 원 약정</h3>
+            <p>기본 1구좌부터 신청하실 수 있으며, 마음이 있으신 분들은 1구좌 이상으로도 자유롭게 동참해 주세요.</p>
+          </div>
+          <div class="give-sponsor-item">
+            <span class="give-way-tag">후원 대상</span>
+            <h3>현지 사역자</h3>
+            <p>카이로스 비전을 따라 왕의 대로에서 사역하는 현지 사역자를 후원합니다.</p>
+          </div>
+          <div class="give-sponsor-item">
+            <span class="give-way-tag">소식 공유</span>
+            <h3>사역 소식과 기도 제목</h3>
+            <p>스폰서로 참여해 주시는 분들께 현지 선교사들의 사역 소식과 기도 제목을 정기적으로 나눠 드립니다.</p>
+          </div>
+        </div>
+        <div class="give-sponsor-join give-way give-way-dark">
+          <span class="give-way-tag">참여 방법</span>
+          <h3>스폰서로 함께하기</h3>
+          <ol>
+            <li>동참하실 분은 카카오톡 상담으로 참여 의사를 남겨 주세요.</li>
+            <li>아래 스폰서십 계좌로 입금자명과 함께 보내 주시거나, 매월 자동이체를 설정해 주세요.</li>
+          </ol>
+          <div class="give-account give-account-dark" data-c="sponsor_account" hidden>
+            <dl>
+              <div><dt>은행</dt><dd data-c="sponsor_bank"></dd></div>
+              <div><dt>계좌</dt><dd><span data-c="sponsor_number"></span><button type="button" class="give-copy" data-c="sponsor_copy">복사</button></dd></div>
+              <div><dt>예금주</dt><dd data-c="sponsor_holder"></dd></div>
+            </dl>
+          </div>
+          <div class="give-way-act">
+            <a class="btn btn-yt" href="https://open.kakao.com/o/sZ3rtGMf" target="_blank" rel="noopener">참여 의사 남기기</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -159,7 +205,7 @@
   </div>
 </footer>
 
-<script src="assets/content.js?v=16"></script>
+<script src="assets/content.js?v=17"></script>
 <script src="assets/site.js?v=14"></script>
 </body>
 </html>

@@ -1,7 +1,10 @@
 {
-  "regular_url": "",
-  "account_bank": "",
-  "account_number": "",
-  "account_holder": "",
-  "note": "후원과 기부금 영수증 관련 문의는 카카오톡 상담으로 연락해 주세요."
+  "regular_url": "https://docs.google.com/forms/d/e/1FAIpQLSe5nNXdY9RGTiX6yOjFB9Pz3kWHEn-JPVJfRw-aLnn3HipuMg/viewform",
+  "account_bank": "카카오뱅크",
+  "account_number": "3333-23-2774172",
+  "account_holder": "이*수",
+  "note": "후원 관련 문의는 카카오톡 상담으로 연락해 주세요. 카이로스는 현재 기부금 영수증을 발급해 드리지 못하는 점 너그러이 양해 부탁드립니다.",
+  "sponsor_bank": "카카오뱅크",
+  "sponsor_number": "3333-26-2816505",
+  "sponsor_holder": "이*수"
 }

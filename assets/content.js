@@ -193,21 +193,24 @@ window.KairosContent = (function () {
   }
 
   // ---- 후원 안내
-  function give(c) {
-    var has = c.account_bank && c.account_number;
-    var acc = $('[data-c="give_account"]');
+  function giveAccount(key, bank, number, holder) {
+    var has = bank && number;
+    var acc = $('[data-c="' + key + '_account"]');
     if (acc) acc.hidden = !has;
-    if (has) {
-      set('[data-c="give_bank"]', esc(c.account_bank));
-      set('[data-c="give_number"]', esc(c.account_number));
-      set('[data-c="give_holder"]', esc(c.account_holder || ''));
-      var cp = $('[data-c="give_copy"]');
-      if (cp) cp.addEventListener('click', function () {
-        var done = function () { cp.textContent = '복사됨'; setTimeout(function () { cp.textContent = '복사'; }, 1600); };
-        try { navigator.clipboard.writeText(c.account_number).then(done, function () {}); } catch (e) {}
-      });
-      set('[data-c="give_once"]', '');
-    }
+    if (!has) return false;
+    set('[data-c="' + key + '_bank"]', esc(bank));
+    set('[data-c="' + key + '_number"]', esc(number));
+    set('[data-c="' + key + '_holder"]', esc(holder || ''));
+    var cp = $('[data-c="' + key + '_copy"]');
+    if (cp) cp.addEventListener('click', function () {
+      var done = function () { cp.textContent = '복사됨'; setTimeout(function () { cp.textContent = '복사'; }, 1600); };
+      try { navigator.clipboard.writeText(number).then(done, function () {}); } catch (e) {}
+    });
+    return true;
+  }
+  function give(c) {
+    if (giveAccount('give', c.account_bank, c.account_number, c.account_holder)) set('[data-c="give_once"]', '');
+    giveAccount('sponsor', c.sponsor_bank, c.sponsor_number, c.sponsor_holder);
     if (c.regular_url) set('[data-c="give_regular"]', '<a class="btn btn-yt" href="' + esc(c.regular_url) + '" target="_blank" rel="noopener">정기 후원 신청하기</a>');
     if (c.note) set('[data-c="give_note"]', esc(c.note));
   }
