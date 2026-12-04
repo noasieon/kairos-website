@@ -1,13 +1,13 @@
 /* 소식 글 좋아요·댓글 (Supabase). 설정이 비어 있으면 아무것도 보이지 않음. */
 (function () {
-  var SUPABASE_URL = '';      // 예: https://abcd.supabase.co
-  var SUPABASE_KEY = '';      // anon(public) 키 — 공개돼도 되는 키, 권한은 DB 정책으로 막혀 있음
+  var SUPABASE_URL = 'https://gjtkegamirfxnupukzhm.supabase.co';      // 예: https://abcd.supabase.co
+  var SUPABASE_KEY = 'sb_publishable_GYRLgBdUaU4D_MIlP7goFA_n2lT2DLi';      // publishable 키 — 공개돼도 되는 키, 권한은 DB 정책으로 막혀 있음
 
   var box = document.querySelector('[data-engage]');
   var slug = new URLSearchParams(location.search).get('id');
   if (!box || !slug || !SUPABASE_URL || !SUPABASE_KEY || !window.fetch) return;
 
-  var H = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' };
+  var H = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
   function api(path, opt) {
     opt = opt || {};
     return fetch(SUPABASE_URL + '/rest/v1/' + path, {

@@ -228,6 +228,7 @@ window.KairosContent = (function () {
     if (k < 0) {
       set('[data-c="post_title"]', '소식을 찾을 수 없습니다');
       set('[data-c="post_body"]', '<p>주소가 바뀌었거나 삭제된 소식입니다. <a href="news.html">소식 목록</a>에서 다시 찾아 주세요.</p>');
+      var eg = document.querySelector('[data-engage]'); if (eg) eg.remove();
       return;
     }
     var n = items[k];
