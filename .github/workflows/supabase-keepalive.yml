@@ -1,0 +1,22 @@
+# Supabase 무료 프로젝트는 7일 넘게 쓰이지 않으면 자동으로 멈춤.
+# 사흘마다 소식 좋아요 수를 한 번 읽어서 계속 쓰이는 상태로 유지함 (읽기만 하고 아무것도 바꾸지 않음).
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read like count
+        run: |
+          curl -fsS -X POST \
+            -H "apikey: sb_publishable_GYRLgBdUaU4D_MIlP7goFA_n2lT2DLi" \
+            -H "Content-Type: application/json" \
+            -d '{"p_slug":"keepalive","p_client":"keepalive"}' \
+            "https://gjtkegamirfxnupukzhm.supabase.co/rest/v1/rpc/news_like_state"
