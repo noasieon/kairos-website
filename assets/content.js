@@ -54,6 +54,15 @@ window.KairosContent = (function () {
           if (m) imgs.push(m);
           i++;
         }
+        if (imgs.length > 1 && imgs.every(function (m) { return m[1] === '슬라이드'; })) {
+          html += '<div class="post-slider" data-slider><div class="ps-track" tabindex="0" aria-label="이미지 넘겨 보기">' + imgs.map(function (m, k) {
+            return '<figure class="ps-slide"><img src="' + esc(src(m[2])) + '" alt="' + (k + 1) + ' / ' + imgs.length + '" loading="lazy"></figure>';
+          }).join('') + '</div>' +
+            '<button type="button" class="ps-btn ps-prev" aria-label="이전 이미지">&#8249;</button>' +
+            '<button type="button" class="ps-btn ps-next" aria-label="다음 이미지">&#8250;</button>' +
+            '<div class="ps-dots">' + imgs.map(function (m, k) { return '<button type="button" class="ps-dot' + (k ? '' : ' on') + '" aria-label="' + (k + 1) + '번째 이미지"></button>'; }).join('') + '</div></div>';
+          continue;
+        }
         var keep = imgs.every(function (m) { return m[1] === '원본비율'; });
         html += '<div class="post-gallery n' + Math.min(imgs.length, 3) + (keep ? ' keep' : '') + '">' + imgs.map(function (m) {
           var cap = keep ? '' : m[1];
@@ -264,6 +273,42 @@ window.KairosContent = (function () {
     // 하나가 실패해도 나머지는 그대로 진행하고, HTML 기본값을 유지
     return Promise.all(jobs.map(function (j) { return j.catch(function (e) { console.warn('content 불러오기 실패:', e.message); }); }));
   }
+
+  // 소식 글 안의 이미지 슬라이드 (사진 설명을 '슬라이드'로 적은 사진 묶음): 화살표·점·밀기로 넘김
+  (function () {
+    var idx = function (tr) { return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); };
+    var sync = function (sl) {
+      var tr = sl.querySelector('.ps-track'), n = tr.children.length, i = idx(tr);
+      [].forEach.call(sl.querySelectorAll('.ps-dot'), function (d, k) { d.classList.toggle('on', k === i); });
+      sl.querySelector('.ps-prev').disabled = i <= 0;
+      sl.querySelector('.ps-next').disabled = i >= n - 1;
+    };
+    var go = function (sl, i) {
+      var tr = sl.querySelector('.ps-track');
+      i = Math.max(0, Math.min(tr.children.length - 1, i));
+      tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' });
+    };
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.post-slider button');
+      if (!b) return;
+      var sl = b.closest('.post-slider'), tr = sl.querySelector('.ps-track');
+      if (b.classList.contains('ps-prev')) go(sl, idx(tr) - 1);
+      else if (b.classList.contains('ps-next')) go(sl, idx(tr) + 1);
+      else go(sl, [].indexOf.call(sl.querySelectorAll('.ps-dot'), b));
+    });
+    document.addEventListener('keydown', function (e) {
+      var tr = e.target.classList && e.target.classList.contains('ps-track') ? e.target : null;
+      if (!tr || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault(); go(tr.parentNode, idx(tr) + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains('ps-track')) sync(t.parentNode);
+    }, true);
+    new MutationObserver(function () {
+      [].forEach.call(document.querySelectorAll('.post-slider:not([data-ready])'), function (sl) { sl.setAttribute('data-ready', ''); sync(sl); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  })();
 
   return { load: load };
 })();
