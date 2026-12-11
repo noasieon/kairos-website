@@ -54,8 +54,10 @@ window.KairosContent = (function () {
           if (m) imgs.push(m);
           i++;
         }
-        html += '<div class="post-gallery n' + Math.min(imgs.length, 3) + '">' + imgs.map(function (m) {
-          return '<figure><img src="' + esc(src(m[2])) + '" alt="' + esc(m[1]) + '" loading="lazy">' + (m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>';
+        var keep = imgs.every(function (m) { return m[1] === '원본비율'; });
+        html += '<div class="post-gallery n' + Math.min(imgs.length, 3) + (keep ? ' keep' : '') + '">' + imgs.map(function (m) {
+          var cap = keep ? '' : m[1];
+          return '<figure><img src="' + esc(src(m[2])) + '" alt="' + esc(cap) + '" loading="lazy">' + (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
         }).join('') + '</div>';
         continue;
       }
