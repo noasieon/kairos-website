@@ -1426,3 +1426,6 @@ section { padding: 104px 0; scroll-margin-top: 40px; }
 .give .values-head { grid-template-columns: 1fr 1fr; gap: 20px; }
 .give .values-head p { max-width: 34em; }
 @media (max-width: 960px) { .give .values-head { grid-template-columns: 1fr; gap: 16px; } }
+
+/* 모집 상태에 따라 숨기는 요소 */
+[data-lv][hidden], [data-c="lv_apply"][hidden] { display: none; }

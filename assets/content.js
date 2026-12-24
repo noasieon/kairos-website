@@ -173,6 +173,10 @@ window.KairosContent = (function () {
     }
     var link = $('[data-c="lv_apply_link"]');
     if (link && c.apply_url) link.href = c.apply_url;
+    // 신청 방법은 모집 중일 때만, 준비 안내는 그 외에만
+    [].forEach.call(document.querySelectorAll('[data-lv]'), function (el) {
+      el.hidden = (el.getAttribute('data-lv') === 'open') !== (c.status === 'open');
+    });
   }
 
   // ---- 기도 정보
